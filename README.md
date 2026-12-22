@@ -13,5 +13,7 @@ We qualified through the online quals round, played the on-site finals, and fini
 | CardVault | Web | [cardvault/README.md](cardvault/README.md) |
 | tree | Reverse Engineering / Privilege Escalation | [tree_rev/README.md](tree_rev/README.md) |
 | Two Pair | Crypto / Misc | [two_pairr/README.md](two_pairr/README.md) |
+| bonjour | Pwn | [bonjour/README.md](bonjour/README.md) |
+| tryharder | Pwn | [tryharder/README.md](tryharder/README.md) |
 
 Each folder contains the full writeup along with the original challenge handout and our solve scripts.
