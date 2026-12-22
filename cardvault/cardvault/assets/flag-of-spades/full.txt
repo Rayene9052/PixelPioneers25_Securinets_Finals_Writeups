@@ -1,0 +1,11 @@
+╔══════════════════════════════════════════════════════════════╗
+║              CARDVAULT CERTIFICATE OF AUTHENTICITY           ║
+╠══════════════════════════════════════════════════════════════╣
+║ Card: Ace of Spades (Ultra Rare)                             ║
+║ Edition: 001 of 025                                          ║
+║ Stock: 400 gsm Cotton Core                                   ║
+║                                                              ║
+║ Securinets{fake_flag_for_local_testing}                 ║
+║                                                              ║
+║ Status: AUTHENTIC                                            ║
+╚══════════════════════════════════════════════════════════════╝

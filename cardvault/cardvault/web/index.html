@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0a">
+    <title>CardVault — Obsidian Reserve</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=7">
+  </head>
+  <body>
+    <header class="header" id="header">
+      <div class="header-inner">
+        <a href="#top" class="wordmark">CardVault</a>
+        <div class="header-actions">
+          <div class="account-chip hidden" id="account-chip"><span class="status-dot"></span><span id="account-name"></span><span class="account-divider"></span><span id="bankroll">$—</span></div>
+          <button class="text-action header-auth" id="auth-open" type="button">Sign in</button>
+          <button class="text-action header-auth hidden" id="signout" type="button">Sign out</button>
+          <button class="vault-btn" id="open-vault" type="button">Vault (<span id="vault-count">0</span>)</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-bg"><img src="/hero-ace.jpg" alt="An ace of spades suspended between two hands"></div>
+      <div class="hero-inner">
+        <div class="eyebrow">Reserve · 001</div>
+        <h1>Card <em>archive.</em></h1>
+        <a href="#collection" class="explore-link">Explore <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <main class="collection" id="collection">
+      <h2>Available <em>cards</em></h2>
+      <div class="filters" id="filters" role="tablist" aria-label="Filter cards by rarity">
+        <button class="filter-btn active" type="button" data-filter="All" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" type="button" data-filter="Common" role="tab" aria-selected="false">Common</button>
+        <button class="filter-btn" type="button" data-filter="Rare" role="tab" aria-selected="false">Rare</button>
+        <button class="filter-btn" type="button" data-filter="Ultra Rare" role="tab" aria-selected="false">Ultra Rare</button>
+      </div>
+
+      <div class="fan-stage" id="fan-stage" aria-label="Fanned hand of archival cards"></div>
+
+      <section class="caption" aria-live="polite">
+        <div class="caption-meta mono" id="caption-meta"></div>
+        <h3 class="caption-title" id="caption-title"></h3>
+        <p class="caption-desc" id="caption-desc"></p>
+        <p class="listing-binding" id="listing-binding"></p>
+        <div class="controls">
+          <button class="arrow-btn" id="previous" type="button" aria-label="Previous card">←</button>
+          <button class="text-action" id="flip" type="button">Turn card</button>
+          <button class="preview-action" id="preview" type="button">Add preview</button>
+          <button class="vault-action" id="acquire" type="button">Acquire</button>
+          <button class="arrow-btn" id="next" type="button" aria-label="Next card">→</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner"><span>CardVault — Private Archive 001</span><span>Six specimens · Three rarities</span></div>
+    </footer>
+
+    <div class="backdrop" id="backdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="Your vault" aria-hidden="true">
+      <div class="drawer-head"><div><div class="eyebrow">Private Reserve</div><h2>Your vault</h2></div><button class="drawer-close" id="close-vault" type="button" aria-label="Close vault">×</button></div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-foot"><p id="drawer-count">No cards added yet.</p><button id="export" class="export-button" type="button">Download collection <span aria-hidden="true">↓</span></button></div>
+    </aside>
+
+    <dialog class="auth-dialog" id="auth-dialog">
+      <div class="dialog-head"><div class="eyebrow">Member access</div><button id="auth-close" class="drawer-close" type="button" aria-label="Close">×</button></div>
+      <h2 id="auth-title">Welcome <em>back.</em></h2>
+      <p class="dialog-intro">Sign in to your private collection.</p>
+      <form id="auth-form">
+        <label for="username">USERNAME</label><input id="username" name="username" autocomplete="username" required maxlength="64" placeholder="Your collector name">
+        <label for="password">PASSWORD</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+        <button id="auth-submit" class="auth-submit" type="submit">Sign in <span>↗</span></button>
+      </form>
+      <div class="auth-switch"><span id="auth-switch-copy">New to the archive?</span><button id="auth-switch" type="button">Create an account</button></div>
+      <p id="auth-error" class="auth-error" role="alert"></p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js?v=7" defer></script>
+  </body>
+</html>

@@ -1,0 +1,18 @@
+services:
+  two_pair:
+    build:
+      context: .
+      additional_contexts:
+        poker_core: ./poker_core
+    image: two_pair
+    container_name: two_pair
+    networks:
+      - crypto
+    ports:
+      - '1003:1001'
+      - '1004:1002'
+    restart: on-failure
+    environment:
+      - POKER_FAVORED_HAND=TWO_PAIR
+networks:
+  crypto:
